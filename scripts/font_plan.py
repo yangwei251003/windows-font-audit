@@ -51,6 +51,15 @@ def read_plan(plan, fonts_dir):
             'sha256': sha256(target)})
     if not result:
         raise ValueError('The plan contains no selected fonts.')
+    by_registration = {}
+    for row in result:
+        key = row['registry_name'].casefold()
+        by_registration.setdefault(key, []).append(row['filename'])
+    for row in result:
+        related = by_registration[row['registry_name'].casefold()]
+        if len(related) > 1:
+            row['warning'] = 'Multiple files reference this registration. Review before proceeding.'
+            row['conflicting_filenames'] = related
     return result
 
 def default_fonts_dir():
