@@ -90,3 +90,7 @@ python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 ## 更新、来源与许可
 
 更新和规划见 [CHANGELOG.md](CHANGELOG.md)。本地定制代码整理与安全改进采用 [MIT](LICENSE)，来源范围见 [PROVENANCE.md](PROVENANCE.md)。不包含 Windows 或字体本身的许可。
+
+## 打印备份复核
+
+在原 audit_plan.py 参数后加 `--manifest 备份目录/manifest.json --print-sheet review.html`，核对登记名和重新计算的摘要。打印文件仅在明确指定时创建，拒绝覆盖。没有实时注册表校验或卸载动作。
